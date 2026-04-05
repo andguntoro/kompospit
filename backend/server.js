@@ -5,11 +5,14 @@ import pkg from "pg";
 const { Pool } = pkg;
 
 const pool = new Pool({
-  user: "andreasguntoro",
-  host: "localhost",
-  database: "kompos",
-  password: "",
-  port: 5432,
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }
+
+//#region   user: "andreasguntoro",
+//#region   host: "localhost",
+//#region   database: "kompos",
+//#region   password: "",
+//#region   port: 5432,
 });
 
 const app = express();
